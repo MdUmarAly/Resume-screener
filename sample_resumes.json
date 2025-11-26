@@ -1,0 +1,31 @@
+{
+  "name": "Sample Candidate",
+  "education": [
+    {
+      "degree": "BCA",
+      "year": "2022-2025"
+    },
+    {
+      "degree": "MCA",
+      "year": "2025-Present"
+    }
+  ],
+  "skills": [
+    "Python",
+    "C",
+    "SQL",
+    "DBMS",
+    "Computer Basics"
+  ],
+  "projects": [
+    {
+      "title": "Resume Scanner",
+      "description": "A Python script that compares resume skills with job requirements."
+    }
+  ],
+  "interests": [
+    "Technology",
+    "Learning",
+    "Exploration"
+  ]
+}
