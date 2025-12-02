@@ -1,0 +1,236 @@
+/* Premium Resume Screener UI - Centered Layout + Dark Mode */
+/* Full CSS - Replace your entire style.css with this */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+
+/* Light Mode Variables */
+:root {
+    --bg-1: #e6eefb;
+    --bg-2: #f8fafc;
+    --card-bg: rgba(255,255,255,0.85);
+    --muted: #6b7280;
+    --accent: #2563eb;
+    --accent-2: #3b82f6;
+    --border-light: rgba(0,0,0,0.07);
+    --shadow: 0 12px 40px rgba(15, 23, 42, 0.08);
+    --radius: 14px;
+}
+
+/* Global Reset */
+body {
+    background: linear-gradient(135deg,var(--bg-1),var(--bg-2));
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 30px;
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    transition: background .35s ease, color .35s ease;
+}
+
+/* -------------------- TOP BAR (CENTERED) ---------------------- */
+.topbar-simple {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto 20px auto;
+    padding: 10px 5px;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.topbar-simple h2 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--accent);
+}
+
+/* Dark Mode Button */
+.dark-btn {
+    background: transparent;
+    border: 1px solid rgba(15,23,42,0.15);
+    padding: 8px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size:16px;
+}
+
+/* -------------------- MAIN CARD ---------------------- */
+.container {
+    width: 100%;
+    max-width: 900px;
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border-light);
+    box-shadow: var(--shadow);
+    margin: 20px auto;
+
+    transition: background .3s, border .3s, box-shadow .3s;
+}
+
+/* ------------------------------------------------------ */
+
+/* Labels */
+label {
+    font-weight: 600;
+    margin-top: 15px;
+    display: block;
+    font-size:14px;
+    color: #0f172a;
+}
+
+/* Text Areas */
+textarea {
+    width:100%;
+    min-height:120px;
+    padding:14px;
+    border-radius:10px;
+    border: 1px solid rgba(0,0,0,0.2);
+    background: rgba(255,255,255,0.8);
+    resize: vertical;
+    font-size:15px;
+    color: inherit;
+    transition: box-shadow .18s, border-color .18s;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 8px 22px rgba(37,99,235,0.08);
+}
+
+/* Buttons */
+button {
+    margin-top:18px;
+    width:100%;
+    padding:14px 18px;
+    background: linear-gradient(90deg,var(--accent),var(--accent-2));
+    color:white;
+    border:none;
+    border-radius:12px;
+    font-weight:700;
+    cursor:pointer;
+    transition: transform .12s, box-shadow .12s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(37,99,235,0.22);
+}
+
+/* -------------------- RESULTS SECTION ---------------------- */
+
+.results { margin-top:30px; }
+
+.verdict {
+    padding: 6px 12px;
+    background: rgba(37,99,235,0.10);
+    color: var(--accent);
+    border-radius: 8px;
+    font-weight: 700;
+}
+
+/* Top Result Card */
+.top-card {
+    margin-top:16px;
+    padding:18px;
+    border-radius:12px;
+    background: rgba(219,234,254,0.6);
+    border-left: 4px solid var(--accent);
+}
+
+/* Score Bar */
+.score-bar {
+    height:16px;
+    background: rgba(219,234,254,0.7);
+    border-radius:12px;
+    overflow:hidden;
+    margin:10px 0;
+}
+
+.score-fill {
+    height:100%;
+    background: linear-gradient(90deg,var(--accent),var(--accent-2));
+    width:0%;
+    transition: width .9s cubic-bezier(.2,.9,.2,1);
+}
+
+/* -------------------- TABLE ---------------------- */
+
+table {
+    width:100%;
+    margin-top:20px;
+    border-collapse: collapse;
+    overflow:hidden;
+    border-radius:10px;
+}
+
+th {
+    padding:12px;
+    background: var(--accent);
+    color:white;
+    text-align:left;
+    font-weight:700;
+}
+
+td {
+    padding:12px;
+    background: rgba(255,255,255,0.7);
+    border-bottom:1px solid rgba(15,23,42,0.07);
+    color:#0b1220;
+}
+
+tr:hover td {
+    background: rgba(219,234,254,0.7);
+}
+
+/* -------------------- DARK MODE ---------------------- */
+
+body.dark {
+    --bg-1: #0b1220;
+    --bg-2: #07182a;
+    --card-bg: rgba(12,16,28,0.6);
+    --accent: #60a5fa;
+    --accent-2: #3b82f6;
+    --border-light: rgba(255,255,255,0.08);
+    color: #e5edff;
+}
+
+body.dark .topbar-simple h2 { color: #a5c8ff; }
+
+body.dark textarea {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    color:white;
+}
+
+body.dark td {
+    color: #e8edff;
+    background: rgba(255,255,255,0.03);
+}
+
+body.dark table tr:hover td {
+    background: rgba(255,255,255,0.08);
+}
+
+body.dark .container {
+    background: rgba(0,0,0,0.35);
+    border: 1px solid rgba(255,255,255,0.08);
+    box-shadow: none;
+}
+
+body.dark .verdict {
+    background: rgba(96,165,250,0.18);
+    color: #b7d2ff;
+}
+
+body.dark .top-card {
+    background: rgba(255,255,255,0.08);
+}
+

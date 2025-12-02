@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Resume Screener</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<!-- TOPBAR WITH DARK MODE BUTTON -->
+<div class="topbar-simple">
+    <h2>Resume Screener</h2>
+    <button id="darkToggle" class="dark-btn">🌙</button>
+</div>
+
+<!-- MAIN CARD -->
+<div class="container">
+    <h3>Upload Resume PDF (Optional)</h3>
+<form action="/upload_pdf" method="post" enctype="multipart/form-data" style="margin-bottom:20px;">
+    <input type="file" name="pdf_file" accept="application/pdf" required>
+    <button type="submit">Upload & Extract</button>
+</form>
+
+
+    <form method="post" action="/analyze">
+        <label>Job Description</label>
+        <textarea name="job_text" rows="4" required>{{ job_text }}</textarea>
+
+        <label>Your Resume</label>
+        <textarea name="resume_text" rows="7" required>{{ resume_text }}</textarea>
+
+        <button type="submit">Analyze</button>
+    </form>
+
+    {% if results %}
+    <div class="results">
+
+        <h2>
+            Verdict:
+            <span class="verdict">{{ verdict }}</span>
+        </h2>
+
+        <div class="top-card">
+            <h3>Top Match: {{ results[0].id }}</h3>
+
+            <div class="score-bar">
+                <div class="score-fill"
+                     style="width: {{ (results[0].score * 100) | round(0) }}%">
+                </div>
+            </div>
+
+            <p><strong>Match Score:</strong> {{ (results[0].score * 100) | round(1) }}%</p>
+            <p><strong>Matched:</strong> {{ results[0].matched | join(', ') }}</p>
+            <p><strong>Missing:</strong> {{ results[0].missing | join(', ') }}</p>
+        </div>
+
+        <h3>Match Details</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>ID</th>
+                    <th>Score</th>
+                    <th>Coverage</th>
+                    <th>Matched</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for r in results %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ r.id }}</td>
+                    <td>{{ (r.score * 100)|round(1) }}%</td>
+                    <td>{{ (r.coverage * 100)|round(1) }}%</td>
+                    <td>{{ r.matched | join(', ') }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+    {% endif %}
+</div>
+
+<!-- DARK MODE SCRIPT -->
+<script>
+    const toggle = document.getElementById("darkToggle");
+
+    toggle.addEventListener("click", () => {
+        document.body.classList.toggle("dark");
+
+        if (document.body.classList.contains("dark")) {
+            toggle.textContent = "☀️";
+            localStorage.setItem("mode", "dark");
+        } else {
+            toggle.textContent = "🌙";
+            localStorage.setItem("mode", "light");
+        }
+    });
+
+    if (localStorage.getItem("mode") === "dark") {
+        document.body.classList.add("dark");
+        toggle.textContent = "☀️";
+    }
+</script>
+
+</body>
+</html>
